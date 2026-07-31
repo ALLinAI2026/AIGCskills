@@ -1,0 +1,4 @@
+interface:
+  display_name: "ASCII字符像素头像"
+  short_description: "把任意图片转成亮蓝、粉色和黄色的ASCII字符像素头像"
+  default_prompt: "Use $ascii-pixel-avatar to transform this image into the saved ASCII character pixel-avatar style while preserving the subject."
