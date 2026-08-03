@@ -1,0 +1,59 @@
+name: CI
+
+# Two distinct behaviors:
+#  - On a pull_request: enforce quality. Validate every skill's format and make
+#    sure the README index is fresh. Fail the check if anything is stale so the
+#    contributor fixes it locally (run `python tools/gen_index.py`).
+#  - On a push to main: auto-refresh the index. If gen_index.py changes
+#    README.md, commit it back with `[skip ci]` so the loop doesn't re-trigger.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  # ---------- PR gate: validate format + index freshness ----------
+  check:
+    name: Validate skills & index
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate skill format
+        run: python tools/validate_skills.py
+      - name: Check index is up to date
+        run: python tools/gen_index.py --check
+
+  # ---------- Push gate: auto-refresh the index ----------
+  sync:
+    name: Auto-refresh skill index
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Regenerate index
+        run: python tools/gen_index.py
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "chore: auto-refresh skill index [skip ci]"
+            git push
+          else
+            echo "Index already up to date."
+          fi
