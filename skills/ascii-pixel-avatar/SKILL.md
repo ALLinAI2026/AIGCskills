@@ -1,6 +1,8 @@
 ---
 name: ascii-pixel-avatar
 description: Convert an attached portrait, animal, object, mascot, or product image into the bundled bright ASCII-character pixel-avatar style while preserving the input subject's identity, silhouette, accessories, and distinguishing colors. Use when the user asks for an ASCII avatar, character-glyph portrait, terminal-style pixel avatar, or asks to transform any image into the saved blue, green, pink, and yellow reference style.
+category: 图像生成
+summary: 把任意图片（人像/动物/物品）转成 ASCII 字符像素头像，保留主体特征
 ---
 
 # ASCII Pixel Avatar
