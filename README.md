@@ -1,5 +1,7 @@
 # ASCII Pixel Avatar
 
+![Social Preview](social-preview.png)
+
 > A WorkBuddy / Codex skill that converts any portrait, animal, object, mascot, or product image into a bright ASCII-character pixel avatar while preserving the subject's identity, silhouette, accessories, and signature colors.
 
 ![Demo](outputs/ascii-pixel-avatar-01.png)
