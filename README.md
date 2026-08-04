@@ -10,6 +10,7 @@
 | Skill | 分类 | 简介 | 路径 |
 |---|---|---|---|
 | [ascii-pixel-avatar](skills/ascii-pixel-avatar) | 图像生成 | 把任意图片（人像/动物/物品）转成 ASCII 字符像素头像，保留主体特征 | `skills/ascii-pixel-avatar` |
+| [short-drama](skills/short-drama) | 内容生成 | 从选题到完稿，创作 50-100 集爆款微短剧剧本（角色/分集/付费卡点/出海/合规） | `skills/short-drama` |
 <!-- SKILLS_END -->
 
 > 新增 skill 后，运行 `python tools/gen_index.py` 可自动刷新上表。
